@@ -7,9 +7,9 @@ const dashboardController = (req, res) => {
 
 const profileController = async(req, res) => {
     try {
-        const { userId } = req.cookies;
-        const user = await User.findById(userId); 
-        res.render("profile", {user});
+         const user = req.user;
+
+         res.render("profile", { user });
     } catch (error) {
         console.log(error);
         res.redirect("/auth/login");
